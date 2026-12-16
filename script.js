@@ -12,9 +12,7 @@
   var mobileBar = doc.getElementById('mobile-bar');
   var hero = doc.querySelector('.hero');
   var footer = doc.querySelector('.site-footer');
-  var toast = doc.getElementById('toast');
-  var toastTimer = null;
-
+  
   /* ---------- Cabeçalho: sombra/borda ao rolar ---------- */
   function onScroll() {
     if (header) {
@@ -46,7 +44,7 @@
       }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 960 && nav.classList.contains('is-open')) setNav(false);
+      if (window.innerWidth > 1220 && nav.classList.contains('is-open')) setNav(false);
     });
   }
 
@@ -111,31 +109,4 @@
     updateMobileBar();
   }
 
-  /* ---------- Placeholders entre colchetes (pré-publicação) ----------
-     Enquanto os links de checkout/legais ainda estiverem com [LINK ...],
-     [LINK TERMOS] etc., o clique não navega para uma URL inválida: mostra um
-     aviso claro de que o destino precisa ser substituído antes de publicar.
-     Depois de substituídos, este bloco simplesmente não encontra mais links. */
-  function showToast(message) {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('is-visible');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () {
-      toast.classList.remove('is-visible');
-    }, 4200);
-  }
-
-  var placeholderLinks = Array.prototype.slice.call(doc.querySelectorAll('a[href^="["]'));
-  placeholderLinks.forEach(function (link) {
-    link.setAttribute('data-placeholder', link.getAttribute('href'));
-    link.addEventListener('click', function (event) {
-      event.preventDefault();
-      showToast('Pré-publicação: o destino ' + link.getAttribute('href') + ' precisa ser substituído pelo link real antes de publicar.');
-    });
-  });
-
-  if (window.console && placeholderLinks.length) {
-    console.warn('[Pré-publicação] ' + placeholderLinks.length + ' link(s) ainda usam placeholders entre colchetes. Substitua antes de publicar.');
-  }
 })();
