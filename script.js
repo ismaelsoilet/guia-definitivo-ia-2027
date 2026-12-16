@@ -13,14 +13,31 @@
   var hero = doc.querySelector('.hero');
   var footer = doc.querySelector('.site-footer');
   
-  /* ---------- Cabeçalho: sombra/borda ao rolar ---------- */
+  var progress = doc.getElementById('scroll-progress');
+  var progressTicking = false;
+
+  /* ---------- Cabeçalho: sombra/borda + progresso de leitura ---------- */
+  function updateProgress() {
+    if (!progress) return;
+    var docEl = doc.documentElement;
+    var max = docEl.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progress.style.setProperty('--scroll', ratio.toFixed(4));
+    progressTicking = false;
+  }
   function onScroll() {
     if (header) {
       header.classList.toggle('is-scrolled', window.scrollY > 12);
     }
+    if (progress && !progressTicking) {
+      progressTicking = true;
+      window.requestAnimationFrame(updateProgress);
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
   onScroll();
+  updateProgress();
 
   /* ---------- Menu mobile ---------- */
   function setNav(open) {
@@ -107,6 +124,72 @@
 
     window.addEventListener('resize', updateMobileBar);
     updateMobileBar();
+  }
+
+
+  /* ---------- Medição local de CTAs (sem cookies nem scripts externos) ---------- */
+  function track(eventName, params) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: eventName, landing: 'guia_definitivo_ia_2027', page_path: window.location.pathname, params: params });
+      if (typeof window.gtag === 'function') window.gtag('event', eventName, params);
+      window.dispatchEvent(new CustomEvent('landing:' + eventName, { detail: params }));
+    } catch (err) { /* a navegação nunca depende da medição */ }
+  }
+  Array.prototype.forEach.call(doc.querySelectorAll('a[data-cta]'), function (link) {
+    link.addEventListener('click', function () {
+      var section = link.closest('section[id]');
+      track('cta_click', {
+        cta: link.getAttribute('data-cta'),
+        position: link.getAttribute('data-position') || (section ? section.id : 'geral'),
+        format: link.getAttribute('data-format') || '',
+        destination: link.href
+      });
+    });
+  });
+
+  // Eventos de visualização de seção (uma vez por seção)
+  if ('IntersectionObserver' in window) {
+    var seenSections = {};
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var id = entry.target.id;
+        if (entry.isIntersecting && id && !seenSections[id]) {
+          seenSections[id] = true;
+          track('section_view', { section: id });
+          sectionObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    Array.prototype.forEach.call(doc.querySelectorAll('main section[id]'), function (sec) {
+      sectionObserver.observe(sec);
+    });
+  }
+
+  /* ---------- Lightbox acessível das páginas ilustrativas ---------- */
+  var lightbox = doc.getElementById('lightbox');
+  var lightboxImg = doc.getElementById('lightbox-img');
+  var lightboxCaption = doc.getElementById('lightbox-caption');
+  if (lightbox && lightboxImg && typeof lightbox.showModal === 'function') {
+    Array.prototype.forEach.call(doc.querySelectorAll('.proof-zoom'), function (trigger) {
+      trigger.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        var full = trigger.getAttribute('data-full') || trigger.getAttribute('href');
+        var img = trigger.querySelector('img');
+        lightboxImg.src = full;
+        lightboxImg.alt = img ? img.alt : '';
+        if (lightboxCaption) lightboxCaption.textContent = trigger.getAttribute('data-caption') || '';
+        lightbox.showModal();
+        track('proof_zoom', { image: full });
+      });
+    });
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', function () {
+      lightboxImg.removeAttribute('src');
+    });
   }
 
 })();

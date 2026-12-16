@@ -34,7 +34,7 @@
   <link rel="preload" href="assets/fonts/source-serif-4-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-italic-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261216">
+  <link rel="stylesheet" href="styles.css?v=20261217">
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- Nomes oficiais × rótulos curtos: ebook = O Guia Definitivo da IA 2027 — Edição Digital (rótulo curto: Ebook Essencial); audiobook = O Guia Definitivo da IA 2027 — Audiolivro (rótulo curto: Audiobook); combo = O Guia Definitivo da IA 2027 — Combo Ebook + Audiolivro (rótulo curto: Combo Ebook + Audiobook). Usar o nome oficial no cadastro/checkout. -->
@@ -319,6 +319,7 @@
         <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="conteudo-principal">
@@ -338,7 +339,7 @@
           <p class="hero-tagline">Você vê IA em todo lugar e sente que 2027 vai cobrar o que você ainda não sabe usar no trabalho? <strong>A solução não é pagar mais um plano: é aprender a entender, montar e orquestrar a IA — mesmo sem programar.</strong></p>
 
           <div class="hero-ctas" role="group" aria-label="Comprar o guia em um dos três formatos">
-            <a class="btn btn-cta btn-gold btn-cta-main" href="https://pay.hotmart.com/M109009112G" data-cta="Combo R$ 57">
+            <a class="btn btn-cta btn-gold btn-cta-main" href="https://pay.hotmart.com/M109009112G?src=lp_hero_combo&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=hero_combo" data-position="hero" data-cta="Combo R$ 57" data-format="combo">
               <span class="cta-kicker">Oferta completa · PDF + 10 MP3</span>
               <span class="cta-price">Quero o Combo · R$ 57</span>
             </a>
@@ -369,38 +370,32 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">O medo que você não admite em voz alta</p>
-          <h2 id="dor-title">Em 2027, não saber usar IA vai pesar.<br><em>Continuar só assistindo vai pesar mais.</em></h2>
+          <h2 id="dor-title">Em 2027, não saber usar IA vai pesar. <em>Continuar só assistindo vai pesar mais.</em></h2>
           <p class="lead">Você está vendo IA em todo lugar, testando ferramentas e com a sensação de que pode ficar para trás? Se você quer definitivamente integrar IA no seu trabalho, o problema não é falta de inteligência nem de ferramenta: é falta de um método para transformar IA em trabalho que fica pronto.</p>
         </div>
 
         <div class="pain-grid reveal">
           <article class="pain-card">
-            <span class="pain-num" aria-hidden="true">01</span>
             <h3>“Vejo IA em todo lugar, mas não sei como usar de verdade.”</h3>
             <p>Você lê notícias, acompanha posts e até acredita que a IA pode ajudar — mas não consegue transformar isso em uma rotina real de trabalho.</p>
           </article>
           <article class="pain-card">
-            <span class="pain-num" aria-hidden="true">02</span>
             <h3>“Tenho medo de ficar obsoleto enquanto o mercado muda.”</h3>
             <p>Sente que a sua rotina continua a mesma enquanto o mercado já fala em agentes, automações e orquestração — e a sensação de estar ficando para trás aperta.</p>
           </article>
           <article class="pain-card">
-            <span class="pain-num" aria-hidden="true">03</span>
             <h3>“Testo IA, recebo resposta bonita e continuo refazendo tudo.”</h3>
             <p>Prompts soltos, copiar e colar, cada tarefa recomeçando do zero. Falta processo, fonte, verificação e um jeito de fazer a IA executar etapas de verdade.</p>
           </article>
           <article class="pain-card">
-            <span class="pain-num" aria-hidden="true">04</span>
             <h3>“Pago por ferramentas de IA que não sei aproveitar de verdade.”</h3>
             <p>Você assina planos, abre dezenas de abas e sente que o resultado ainda depende de sorte — porque falta método para transformar ferramenta em processo.</p>
           </article>
           <article class="pain-card">
-            <span class="pain-num" aria-hidden="true">05</span>
             <h3>“Quero integrar IA no trabalho, mas não sei por onde começar.”</h3>
             <p>Não falta vontade. Falta um caminho passo a passo, com exemplos por área, que não exija virar programador nem decorar centenas de prompts.</p>
           </article>
           <article class="pain-card">
-            <span class="pain-num" aria-hidden="true">06</span>
             <h3>“Tenho medo de errar, expor dados ou usar IA de forma inadequada.”</h3>
             <p>Sem critérios de verificação, permissões e governança, a IA vira risco. Com processo, ela trabalha dentro de limites claros e com revisão humana.</p>
           </article>
@@ -409,7 +404,7 @@
         <div class="shift-banner reveal">
           <div>
             <p class="eyebrow">A virada</p>
-            <h3>A solução não é apenas comprar ou pagar algum plano de IA.<br><em>É aprender a entender e orquestrar a IA.</em></h3>
+            <h3>A solução não é apenas comprar ou pagar algum plano de IA. <em>É aprender a entender e orquestrar a IA.</em></h3>
             <p class="pain-quote">Ferramenta sem arquitetura continua devolvendo rascunho. O que muda o jogo é entender o processo, montar o ambiente e conduzir a IA com revisão humana — para sair do chat e chegar ao trabalho que fica pronto.</p>
             <a class="btn btn-gold" href="#formatos">Quero aprender a orquestrar IA <span aria-hidden="true">→</span></a>
           </div>
@@ -468,7 +463,7 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">O problema</p>
-          <h2 id="problema-title">Você não tem um problema de prompt.<br><em>Você tem um problema de processo.</em></h2>
+          <h2 id="problema-title">Você não tem um problema de prompt. <em>Você tem um problema de processo.</em></h2>
           <p class="lead">Você já usa IA todos os dias. Talvez até abra duas ou três ferramentas antes do almoço. E, mesmo assim, uma sensação incômoda persiste: a IA escreve um parágrafo impecável, mas não entrega o relatório completo; sugere um plano, mas não executa o plano; resume uma página, mas não audita as centenas de documentos que chegaram na segunda-feira.</p>
         </div>
 
@@ -653,12 +648,18 @@
         </div>
         <div class="proof-grid reveal">
           <figure class="proof-card">
-            <img src="assets/preview-niveis.jpg" srcset="assets/preview-niveis-600.jpg 600w, assets/preview-niveis.jpg 1000w" sizes="(max-width: 720px) 92vw, 360px" width="1000" height="940" alt="Página ilustrativa do ebook com a tabela Os 4 níveis de maturidade em IA: prompting isolado, contexto e base documental, agente com ferramentas e orquestração multiagente" loading="lazy" decoding="async">
-            <figcaption><strong>Capítulo 1.</strong> O mapa de maturidade em 4 níveis para diagnosticar onde você está e qual é o próximo salto.</figcaption>
+            <a class="proof-zoom" href="assets/preview-niveis.jpg" data-full="assets/preview-niveis.jpg" data-caption="Capítulo 1. O mapa de maturidade em 4 níveis para diagnosticar onde você está e qual é o próximo salto." aria-label="Ampliar a página ilustrativa do Capítulo 1: Os 4 níveis de maturidade em IA">
+              <img src="assets/preview-niveis.jpg" srcset="assets/preview-niveis-600.jpg 600w, assets/preview-niveis.jpg 1000w" sizes="(max-width: 720px) 92vw, 360px" width="1000" height="940" alt="Página ilustrativa do ebook com a tabela Os 4 níveis de maturidade em IA: prompting isolado, contexto e base documental, agente com ferramentas e orquestração multiagente" loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">Ampliar página</span>
+            </a>
+            <figcaption><strong>Capítulo 1.</strong> O mapa de maturidade em 4 níveis para diagnosticar onde você está e qual é o próximo salto. Clique na página para ampliar.</figcaption>
           </figure>
           <figure class="proof-card">
-            <img src="assets/preview-pipeline.jpg" srcset="assets/preview-pipeline-600.jpg 600w, assets/preview-pipeline.jpg 1000w" sizes="(max-width: 720px) 92vw, 360px" width="1000" height="1145" alt="Página ilustrativa do ebook com o pipeline documental antialucinação em 6 etapas, da ingestão de fontes à diagramação final" loading="lazy" decoding="async">
-            <figcaption><strong>Capítulo 8.</strong> O pipeline documental antialucinação em 6 etapas para relatórios, pareceres e dossiês.</figcaption>
+            <a class="proof-zoom" href="assets/preview-pipeline.jpg" data-full="assets/preview-pipeline.jpg" data-caption="Capítulo 8. O pipeline documental antialucinação em 6 etapas para relatórios, pareceres e dossiês." aria-label="Ampliar a página ilustrativa do Capítulo 8: Pipeline documental antialucinação em 6 etapas">
+              <img src="assets/preview-pipeline.jpg" srcset="assets/preview-pipeline-600.jpg 600w, assets/preview-pipeline.jpg 1000w" sizes="(max-width: 720px) 92vw, 360px" width="1000" height="1145" alt="Página ilustrativa do ebook com o pipeline documental antialucinação em 6 etapas, da ingestão de fontes à diagramação final" loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">Ampliar página</span>
+            </a>
+            <figcaption><strong>Capítulo 8.</strong> O pipeline documental antialucinação em 6 etapas para relatórios, pareceres e dossiês. Clique na página para ampliar.</figcaption>
           </figure>
           <figure class="proof-card proof-audio">
             <div class="audio-art" aria-hidden="true">
@@ -672,6 +673,11 @@
             <audio controls preload="none" src="assets/audio-sample.mp3" aria-label="Amostra de 42 segundos do audiolivro — narração sintética em português do Brasil" title="Amostra do Audiobook (42s)">
               Seu navegador não reproduz áudio. <a href="assets/audio-sample.mp3">Baixar amostra MP3</a>.
             </audio>
+            <details class="audio-transcript">
+              <summary>Ler a transcrição da amostra (42s)</summary>
+              <p>…relação da maioria dos profissionais com a inteligência artificial seguiu um mesmo roteiro. Alguém abria uma janela de conversa, digitava uma pergunta, colava um trecho de texto e aguardava uma resposta. Se o resultado não servisse, fazia uma nova pergunta e recomeçava. A IA era tratada como um estagiário brilhante sentado do outro lado de um balcão, separado dos arquivos, dos sistemas e do contexto real do trabalho. Era útil para brainstorm, rascunhos e revisões rápidas, mas raramente assumia o trabalho de ponta a ponta. Em 2027, esse modelo mental já está desatualizado.</p>
+              <p class="audio-transcript-note">Trecho do Capítulo 1 de <em>O Guia Definitivo da IA 2027</em>, narrado com voz sintética em português do Brasil.</p>
+            </details>
           </figure>
         </div>
         <p class="proof-cta reveal"><a class="btn btn-outline" href="#formatos">Ver os 3 formatos e preços <span aria-hidden="true">↓</span></a></p>
@@ -702,7 +708,7 @@
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Leitura em celular, tablet, computador e leitores de PDF compatíveis</li>
               <li class="is-excluded"><span class="mark mark-minus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span> Não inclui o audiobook</li>
             </ul>
-            <a class="btn btn-outline btn-block" href="https://pay.hotmart.com/P109008528M" data-cta="Ebook R$ 37">Quero o Ebook <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline btn-block" href="https://pay.hotmart.com/P109008528M?src=lp_planos_ebook&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=planos_ebook" data-position="planos" data-cta="Ebook R$ 37" data-format="ebook">Quero o Ebook <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="plan plan-featured" aria-labelledby="plan-combo">
@@ -719,7 +725,7 @@
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Leitura de referência no PDF e estudo em áudio onde a rotina permitir</li>
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Os dois formatos juntos: R$ 57 em vez de R$ 64 (R$ 20 a mais que o Ebook, com 5h47min de áudio)</li>
             </ul>
-            <a class="btn btn-gold btn-block" href="https://pay.hotmart.com/M109009112G" data-cta="Combo R$ 57">Quero o Combo <span aria-hidden="true">→</span></a>
+            <a class="btn btn-gold btn-block" href="https://pay.hotmart.com/M109009112G?src=lp_planos_combo&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=planos_combo" data-position="planos" data-cta="Combo R$ 57" data-format="combo">Quero o Combo <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="plan" aria-labelledby="plan-audiobook">
@@ -736,7 +742,7 @@
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Ouça no celular, no carro ou no computador</li>
               <li class="is-excluded"><span class="mark mark-minus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span> Não inclui o PDF — para ler e ouvir, escolha o Combo</li>
             </ul>
-            <a class="btn btn-outline btn-block" href="https://pay.hotmart.com/B109008793Q" data-cta="Audiobook R$ 27">Quero o Audiobook <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline btn-block" href="https://pay.hotmart.com/B109008793Q?src=lp_planos_audiobook&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=planos_audiobook" data-position="planos" data-cta="Audiobook R$ 27" data-format="audiobook">Quero o Audiobook <span aria-hidden="true">→</span></a>
           </article>
         </div>
 
@@ -940,7 +946,7 @@
             <p class="mid-cta-eyebrow">O caminho completo</p>
             <p class="mid-cta-title">Se você quer trocar prompts soltos por processo, <em>o guia foi escrito para você.</em></p>
           </div>
-          <a class="btn btn-gold" href="https://pay.hotmart.com/M109009112G" data-cta="Combo R$ 57">Quero o Combo por R$ 57 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="https://pay.hotmart.com/M109009112G?src=lp_problema_combo&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=problema_combo" data-position="problema" data-cta="Combo R$ 57" data-format="combo">Quero o Combo por R$ 57 <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -1114,7 +1120,7 @@
 
         <div class="faq-cta reveal">
           <p>Ainda com dúvida? Fale com o suporte: <a href="mailto:ismael.soilet@hotmail.com">ismael.soilet@hotmail.com</a></p>
-          <a class="btn btn-gold" href="https://pay.hotmart.com/M109009112G" data-cta="Combo R$ 57">Quero o Combo — R$ 57 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="https://pay.hotmart.com/M109009112G?src=lp_cta_final_combo&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=cta_final_combo" data-position="cta_final" data-cta="Combo R$ 57" data-format="combo">Quero o Combo — R$ 57 <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -1143,9 +1149,9 @@
       <nav class="footer-nav" aria-label="Formatos e compra">
         <p class="footer-heading">Formatos</p>
         <ul>
-          <li><a href="https://pay.hotmart.com/P109008528M" data-cta="Ebook R$ 37">Ebook Essencial — R$ 37</a></li>
-          <li><a href="https://pay.hotmart.com/B109008793Q" data-cta="Audiobook R$ 27">Audiobook — R$ 27</a></li>
-          <li><a href="https://pay.hotmart.com/M109009112G" data-cta="Combo R$ 57">Combo Ebook + Audiobook — R$ 57</a></li>
+          <li><a href="https://pay.hotmart.com/P109008528M?src=lp_rodape_ebook&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=rodape_ebook" data-position="rodape" data-cta="Ebook R$ 37" data-format="ebook">Ebook Essencial — R$ 37</a></li>
+          <li><a href="https://pay.hotmart.com/B109008793Q?src=lp_rodape_audiobook&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=rodape_audiobook" data-position="rodape" data-cta="Audiobook R$ 27" data-format="audiobook">Audiobook — R$ 27</a></li>
+          <li><a href="https://pay.hotmart.com/M109009112G?src=lp_rodape_combo&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=rodape_combo" data-position="rodape" data-cta="Combo R$ 57" data-format="combo">Combo Ebook + Audiobook — R$ 57</a></li>
           <li><a href="#por-dentro">Veja por dentro</a></li>
           <li><a href="#autor">Sobre o autor</a></li>
           <li><a href="#faq">Perguntas frequentes</a></li>
@@ -1176,9 +1182,20 @@
       <span class="mobile-bar-label">Oferta de lançamento</span>
       <span class="mobile-bar-title">Combo PDF + 10 MP3 · R$ 57</span>
     </div>
-    <a class="btn btn-gold btn-sm" href="https://pay.hotmart.com/M109009112G" tabindex="-1" data-cta="Combo R$ 57">Quero o Combo</a>
+    <a class="btn btn-gold btn-sm" href="https://pay.hotmart.com/M109009112G?src=lp_mobile_combo&utm_source=landing&utm_medium=cta&utm_campaign=guia_ia_2027&utm_content=mobile_combo" tabindex="-1" data-position="mobile" data-cta="Combo R$ 57" data-format="combo">Quero o Combo</a>
   </div>
 
-  <script src="script.js?v=20261216" defer></script>
+  <!-- Lightbox acessível das páginas ilustrativas -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <form method="dialog" class="lightbox-close-form">
+        <button class="lightbox-close" type="submit" aria-label="Fechar ampliação">×</button>
+      </form>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script src="script.js?v=20261217" defer></script>
 </body>
 </html>
