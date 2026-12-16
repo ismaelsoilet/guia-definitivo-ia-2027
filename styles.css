@@ -8,29 +8,46 @@
   font-family: 'Source Serif 4';
   font-style: normal;
   font-weight: 400 800;
-  font-display: optional;
+  font-display: swap;
   src: url('assets/fonts/source-serif-4-normal-400-800-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Source Serif 4';
   font-style: italic;
   font-weight: 400 600;
-  font-display: optional;
+  font-display: swap;
   src: url('assets/fonts/source-serif-4-italic-400-600-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 400 800;
-  font-display: optional;
+  font-display: swap;
   src: url('assets/fonts/plus-jakarta-sans-normal-400-800-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400 500;
-  font-display: optional;
+  font-display: swap;
   src: url('assets/fonts/jetbrains-mono-normal-400-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('DejaVu Sans');
+  size-adjust: 99%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Source Serif Fallback';
+  src: local('Georgia'), local('Liberation Serif'), local('DejaVu Serif');
+  size-adjust: 96%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -49,8 +66,8 @@
   --text: #eef2f8;
   --muted: #a7b6ca;
   --dim: #8092aa;
-  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --serif: 'Source Serif 4', 'Source Serif Fallback', Georgia, 'Times New Roman', serif;
+  --sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --radius: 20px;
   --container: 1160px;
@@ -217,11 +234,11 @@ code {
   color: var(--dim);
   margin-top: 3px;
 }
-.site-nav { display: flex; align-items: center; gap: 26px; }
+.site-nav { display: flex; align-items: center; gap: 18px; }
 .site-nav ul {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2396,3 +2413,87 @@ h4.path-tag { margin: 0 0 6px; }
 /* Contenção de overflow também na raiz (inclui modo sem JS) */
 html { overflow-x: clip; }
 .table-wrap { max-width: 100%; }
+
+/* ==========================================================================
+   Loop 3 — acabamento visual e performance (17/12/2026)
+   ========================================================================== */
+
+/* Rótulos restantes no mesmo tom editorial */
+.mid-cta-eyebrow,
+.plan-kind,
+.contrast-tag {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold-2);
+}
+.plan-kind { margin-bottom: 6px; }
+.contrast-tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--cyan-2);
+}
+.contrast-agent .contrast-tag { color: var(--gold-2); }
+
+/* Prova: imagens em moldura uniforme (fundo creme igual ao das páginas),
+   legenda alinhada e arte do áudio preenchendo a altura do card */
+.proof-card img {
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: top center;
+  background: #f3f0e9;
+}
+.proof-card figcaption { margin-top: 0; }
+.proof-audio .audio-art {
+  order: 1;
+  height: auto;
+  flex: 1;
+  min-height: 220px;
+}
+.proof-audio figcaption { order: 2; }
+.proof-audio audio { order: 3; margin-bottom: 4px; }
+
+/* Transcrição como faixa própria abaixo da grade, com disclosure e alvo 44px */
+.proof-transcript {
+  margin: 12px 0 0;
+  padding: 4px 0 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: .875rem;
+  color: var(--muted);
+}
+.proof-transcript summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--gold-2);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.proof-transcript summary::after {
+  content: '+';
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 181, 115, .45);
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--gold-2);
+  transition: transform .2s ease, background .2s ease;
+}
+.proof-transcript[open] summary::after { content: '−'; background: rgba(217, 181, 115, .12); }
+.proof-transcript summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 6px; }
+.proof-transcript p { margin: 8px 0 0; max-width: 78ch; line-height: 1.7; }
+.proof-transcript .audio-transcript-note { font-size: .8125rem; color: var(--dim); }
