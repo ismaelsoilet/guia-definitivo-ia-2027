@@ -16,6 +16,19 @@
   var progress = doc.getElementById('scroll-progress');
   var progressTicking = false;
 
+  /* ---------- Preserva atribuição Hotmart (hsrc) recebida de HotLinks/afiliados ---------- */
+  try {
+    var incomingParams = new URLSearchParams(window.location.search);
+    var hsrc = incomingParams.get('hsrc');
+    if (hsrc) {
+      Array.prototype.forEach.call(doc.querySelectorAll('a[href*="pay.hotmart.com"]'), function (link) {
+        var u = new URL(link.href, window.location.href);
+        if (!u.searchParams.has('hsrc')) u.searchParams.set('hsrc', hsrc);
+        link.setAttribute('href', u.toString());
+      });
+    }
+  } catch (err) { /* navegação não depende disso */ }
+
   /* ---------- Cabeçalho: sombra/borda + progresso de leitura ---------- */
   function updateProgress() {
     if (!progress) return;
