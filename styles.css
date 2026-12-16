@@ -1931,3 +1931,74 @@ html:not(.js) .mobile-bar { display: none; }
   .shift-banner { padding: 22px 20px; }
   .path-step { padding: 12px; }
 }
+
+/* ---------- Prova / Veja por dentro ---------- */
+.proof { background: linear-gradient(180deg, rgba(9, 18, 33, .5), rgba(5, 10, 19, .92)); }
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.proof-card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 22px 60px -35px rgba(0, 0, 0, .8);
+}
+.proof-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--line);
+}
+.proof-card figcaption {
+  padding: 18px 20px 20px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.62;
+}
+.proof-card figcaption strong { color: var(--text); display: block; margin-bottom: 5px; }
+.proof-card figcaption span { display: block; margin-top: 4px; }
+.proof-audio { padding: 0 0 20px; align-items: stretch; }
+.proof-audio .audio-art {
+  height: 220px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(220px 160px at 50% 50%, rgba(69, 214, 223, .22), transparent 70%),
+    linear-gradient(145deg, rgba(18, 44, 74, .95), rgba(7, 16, 30, .98));
+  border-bottom: 1px solid var(--line);
+}
+.proof-audio .audio-art .ico { width: 62px; height: 62px; color: var(--gold-2); stroke-width: 1.6; position: relative; z-index: 2; }
+.audio-ring {
+  position: absolute; width: 150px; height: 150px; border-radius: 50%;
+  border: 1px solid rgba(217, 181, 115, .35);
+  box-shadow: 0 0 0 22px rgba(217, 181, 115, .06), 0 0 0 46px rgba(69, 214, 223, .045);
+}
+.proof-audio figcaption { padding: 18px 20px 8px; }
+.proof-audio audio { width: calc(100% - 40px); margin: 8px 20px 0; height: 40px; }
+.proof-cta { margin: 28px 0 0; text-align: center; }
+.table-hint { display: none; margin: 8px 0 10px; font-size: .78rem; color: var(--dim); text-align: center; }
+@media (max-width: 980px) {
+  .proof-grid { grid-template-columns: 1fr 1fr; }
+  .proof-audio { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .proof-grid { grid-template-columns: 1fr; }
+  .proof-card img { aspect-ratio: auto; max-height: 520px; object-fit: cover; }
+  .proof-audio .audio-art { height: 170px; }
+  .table-hint { display: block; }
+  .plan-badge, .plan-kind, .cta-kicker, .mobile-bar-label, .stats-strip dt { font-size: .75rem; }
+}
+@media (forced-colors: active) {
+  .price-now, .gold-text, .stats-strip dd, h2 em { color: CanvasText !important; -webkit-text-fill-color: CanvasText !important; background: none !important; }
+  .proof-card, .proof-audio .audio-art { border: 1px solid CanvasText; }
+}

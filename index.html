@@ -205,7 +205,7 @@
 
             <figure class="book-mockup">
               <div class="book">
-                <img src="assets/cover-1200x1800.jpg" width="1200" height="1800" alt="Capa do ebook O Guia Definitivo da IA 2027, com o subtítulo Ferramentas, Agent Harnesses e Orquestração Multiagente, do autor Ismael Soilet." fetchpriority="high" decoding="async">
+                <img src="assets/cover-1200x1800.jpg" srcset="assets/cover-600x900.jpg 600w, assets/cover-900x1350.jpg 900w, assets/cover-1200x1800.jpg 1200w" sizes="(max-width: 720px) 82vw, 420px" width="1200" height="1800" alt="Capa do ebook O Guia Definitivo da IA 2027, com o subtítulo Ferramentas, Agent Harnesses e Orquestração Multiagente, do autor Ismael Soilet." fetchpriority="high" decoding="async">
               </div>
             </figure>
 
@@ -394,6 +394,41 @@
       </div>
     </section>
 
+    <!-- ===================== VEJA POR DENTRO ===================== -->
+    <section class="section proof" id="por-dentro" aria-labelledby="prova-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Veja por dentro antes de decidir</p>
+          <h2 id="prova-title">Não é promessa de slide. <em>É conteúdo com estrutura.</em></h2>
+          <p class="lead">Dois trechos reais do PDF e uma amostra real do audiolivro para você avaliar o nível de profundidade antes de comprar.</p>
+        </div>
+        <div class="proof-grid reveal">
+          <figure class="proof-card">
+            <img src="assets/preview-niveis.jpg" width="1000" height="1250" alt="Página do ebook com a tabela Os 4 níveis de maturidade em IA: prompting isolado, contexto e base documental, agente com ferramentas e orquestração multiagente" loading="lazy" decoding="async">
+            <figcaption><strong>Capítulo 1.</strong> O mapa de maturidade em 4 níveis para diagnosticar onde você está e qual é o próximo salto.</figcaption>
+          </figure>
+          <figure class="proof-card">
+            <img src="assets/preview-pipeline.jpg" width="1000" height="1250" alt="Página do ebook com o pipeline documental antialucinação em 6 etapas, da ingestão de fontes à diagramação final" loading="lazy" decoding="async">
+            <figcaption><strong>Capítulo 8.</strong> O pipeline documental antialucinação em 6 etapas para relatórios, pareceres e dossiês.</figcaption>
+          </figure>
+          <figure class="proof-card proof-audio">
+            <div class="audio-art" aria-hidden="true">
+              <span class="audio-ring"></span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>
+            </div>
+            <figcaption>
+              <strong>Amostra real do Audiobook — 42 segundos.</strong>
+              <span>Ouça a narração sintética (voz gerada por IA) e sinta o ritmo antes de escolher o formato.</span>
+            </figcaption>
+            <audio controls preload="none" src="assets/audio-sample.mp3">
+              Seu navegador não reproduz áudio. <a href="assets/audio-sample.mp3">Baixar amostra MP3</a>.
+            </audio>
+          </figure>
+        </div>
+        <p class="proof-cta reveal"><a class="btn btn-outline" href="#formatos">Ver os 3 formatos e preços <span aria-hidden="true">↓</span></a></p>
+      </div>
+    </section>
+
     <!-- ===================== OS 3 FORMATOS ===================== -->
     <section class="section" id="formatos" aria-labelledby="formatos-title">
       <div class="container">
@@ -408,8 +443,8 @@
             <div class="plan-head">
               <p class="plan-kind">Para ler e consultar</p>
               <h3 id="plan-ebook">Ebook Essencial</h3>
-              <p class="plan-price"><span class="price-old" aria-label="Preço âncora de referência">R$ 97</span> <span class="price-now">R$ 37</span></p>
-              <p class="price-note">Preço de lançamento · âncora de referência</p>
+              <p class="plan-price"><span class="price-now">R$ 37</span></p>
+              <p class="price-note">Preço de lançamento vigente no checkout</p>
             </div>
             <ul class="plan-list">
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> PDF premium com os 10 capítulos completos</li>
@@ -426,14 +461,14 @@
             <div class="plan-head">
               <p class="plan-kind">Para ler, consultar e ouvir</p>
               <h3 id="plan-combo">Combo Ebook + Audiobook</h3>
-              <p class="plan-price"><span class="price-old" aria-label="Preço âncora de referência">R$ 147</span> <span class="price-now">R$ 57</span></p>
-              <p class="price-note">Preço de lançamento · âncora de referência</p>
+              <p class="plan-price"><span class="price-now">R$ 57</span></p>
+              <p class="price-note">Preço de lançamento vigente no checkout</p>
             </div>
             <ul class="plan-list">
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Tudo do Ebook Essencial: PDF premium com 10 capítulos, 65 seções, 57 tabelas, 157 páginas (5,83 MB) e os três apêndices</li>
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Tudo do Audiobook: 5h47min em 10 faixas MP3, uma por capítulo</li>
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Leitura de referência no PDF e estudo em áudio onde a rotina permitir</li>
-              <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Os dois formatos juntos em uma única compra</li>
+              <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Os dois formatos juntos em uma única compra: R$ 57 em vez de R$ 64 comprando separados (economize R$ 7)</li>
             </ul>
             <a class="btn btn-gold btn-block" href="https://pay.hotmart.com/M109009112G">Quero o Combo <span aria-hidden="true">→</span></a>
           </article>
@@ -442,20 +477,20 @@
             <div class="plan-head">
               <p class="plan-kind">Para estudar em movimento</p>
               <h3 id="plan-audiobook">Audiobook</h3>
-              <p class="plan-price"><span class="price-old" aria-label="Preço âncora de referência">R$ 67</span> <span class="price-now">R$ 27</span></p>
-              <p class="price-note">Preço de lançamento · âncora de referência</p>
+              <p class="plan-price"><span class="price-now">R$ 27</span></p>
+              <p class="price-note">Preço de lançamento vigente no checkout</p>
             </div>
             <ul class="plan-list">
-              <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Conteúdo integral em áudio — 5h47min</li>
-              <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> 10 faixas MP3, uma por capítulo, para ouvir no celular, computador ou carro</li>
-              <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> 10 faixas MP3 individuais, uma por capítulo</li>
+              <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Conteúdo integral em áudio — 5h47min em 10 faixas MP3, uma por capítulo</li>
+              <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Narração sintética (voz gerada por IA) em português do Brasil</li>
               <li><span class="mark mark-check" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Ouça no celular, no carro ou no computador</li>
-              <li class="is-excluded"><span class="mark mark-minus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span> Não inclui o PDF — para ter os dois, escolha o Combo</li>
+              <li class="is-excluded"><span class="mark mark-minus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span> Não inclui o PDF — para ler e ouvir, escolha o Combo</li>
             </ul>
             <a class="btn btn-outline btn-block" href="https://pay.hotmart.com/B109008793Q">Quero o Audiobook <span aria-hidden="true">→</span></a>
           </article>
         </div>
 
+        <p class="table-hint" aria-hidden="true">Deslize para comparar os formatos →</p>
         <div class="table-wrap reveal">
           <table class="compare">
             <caption>Comparativo dos três formatos</caption>
@@ -762,7 +797,7 @@
 
           <details class="faq-item">
             <summary><span>Quanto custa?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Os valores vigentes são os exibidos no checkout: Ebook R$ 37 (âncora R$ 97), Audiobook R$ 27 (âncora R$ 67) e Combo Ebook + Audiobook R$ 57 (âncora R$ 147). Pagamento à vista, sem parcelamento configurado nesta oferta.</p></div>
+            <div class="faq-answer"><p>Os valores vigentes são os exibidos no checkout: Ebook R$ 37, Audiobook R$ 27 e Combo Ebook + Audiobook R$ 57. Pagamento à vista, sem parcelamento configurado nesta oferta.</p></div>
           </details>
 
           <details class="faq-item">
@@ -803,7 +838,7 @@
 
         <div class="faq-cta reveal">
           <p>Ainda com dúvida? Fale com o suporte: <a href="mailto:ismael.soilet@hotmail.com">ismael.soilet@hotmail.com</a></p>
-          <a class="btn btn-gold" href="#formatos">Ver os 3 formatos <span aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="https://pay.hotmart.com/M109009112G">Quero o Combo — R$ 57 <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -826,7 +861,7 @@
         <p class="footer-sub">Ferramentas, Agent Harnesses e Orquestração Multiagente</p>
         <p class="footer-meta">Edição 2027 • conteúdo atualizado em dezembro de 2026</p>
         <p class="footer-meta">© 2026–2027 Ismael Soilet. Todos os direitos reservados. Uso pessoal; proibida a revenda ou redistribuição não autorizada.</p>
-        <p class="footer-meta"><span class="ph">ISMAEL HOSNI SOILET DE LIMA — CNPJ 36.934.373/0001-87</span> · <span class="ph">https://ismaelsoilet.github.io/guia-definitivo-ia-2027/</span></p>
+        <p class="footer-meta">ISMAEL HOSNI SOILET DE LIMA — CNPJ 36.934.373/0001-87 · <a href="https://ismaelsoilet.github.io/guia-definitivo-ia-2027/">ismaelsoilet.github.io/guia-definitivo-ia-2027/</a></p>
       </div>
 
       <nav class="footer-nav" aria-label="Formatos e compra">
@@ -860,10 +895,10 @@
   <!-- CTA fixo no mobile: aparece após o hero e some no rodapé -->
   <div class="mobile-bar" id="mobile-bar" aria-hidden="true">
     <div class="mobile-bar-info">
-      <span class="mobile-bar-label">Edição 2027</span>
-      <span class="mobile-bar-title">Ebook R$ 37 · Combo R$ 57</span>
+      <span class="mobile-bar-label">Oferta de lançamento</span>
+      <span class="mobile-bar-title">Combo PDF + 10 MP3 · R$ 57</span>
     </div>
-    <a class="btn btn-gold btn-sm" href="#formatos" tabindex="-1">Ver formatos</a>
+    <a class="btn btn-gold btn-sm" href="https://pay.hotmart.com/M109009112G" tabindex="-1">Quero o Combo</a>
   </div>
 
   <!-- Aviso exibido apenas ao clicar em links que ainda estão com placeholder entre colchetes -->
