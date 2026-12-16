@@ -8,28 +8,28 @@
   font-family: 'Source Serif 4';
   font-style: normal;
   font-weight: 400 800;
-  font-display: swap;
+  font-display: optional;
   src: url('assets/fonts/source-serif-4-normal-400-800-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Source Serif 4';
   font-style: italic;
   font-weight: 400 600;
-  font-display: swap;
+  font-display: optional;
   src: url('assets/fonts/source-serif-4-italic-400-600-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 400 800;
-  font-display: swap;
+  font-display: optional;
   src: url('assets/fonts/plus-jakarta-sans-normal-400-800-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400 500;
-  font-display: swap;
+  font-display: optional;
   src: url('assets/fonts/jetbrains-mono-normal-400-latin.woff2') format('woff2');
 }
 
@@ -2342,3 +2342,57 @@ html:not(.js) .mobile-bar { display: none; }
 /* Prova: cards alinhados por padrão; não esticam quando a transcrição abre */
 .proof-grid { align-items: stretch; }
 .proof-grid:has(.audio-transcript[open]) { align-items: start; }
+
+/* ==========================================================================
+   Loop 2 — correções técnicas/UX (17/12/2026)
+   ========================================================================== */
+
+/* Sem JS: cabeçalho empilhado e navegação abaixo da marca, sem sobrepor o H1 */
+html:not(.js) .site-header { position: static; }
+html:not(.js) .header-inner {
+  height: auto;
+  min-height: var(--header-h);
+  flex-wrap: wrap;
+  padding-block: 12px;
+  gap: 12px 20px;
+}
+html:not(.js) .site-nav {
+  flex: 1 0 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+html:not(.js) .site-nav ul { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+html:not(.js) .nav-toggle { display: none; }
+
+/* Barra mobile: não corta preço em telas de 320px e reserva altura real */
+@media (max-width: 760px) {
+  body { padding-bottom: 86px; }
+  .mobile-bar { gap: 8px; padding-inline: 12px; }
+  .mobile-bar-info { flex: 1 1 auto; min-width: 0; }
+  .mobile-bar-title { white-space: normal; line-height: 1.25; }
+  .mobile-bar .btn { flex: none; padding: 10px 14px; }
+}
+@media (max-width: 380px) {
+  .mobile-bar-label { display: none; }
+  .mobile-bar-title { font-size: .8125rem; }
+}
+
+/* Lightbox: fecha em qualquer área externa e bloqueia rolagem do fundo */
+html.lightbox-open,
+html.lightbox-open body { overflow: hidden; }
+.proof-audio .audio-art { order: 1; }
+.proof-audio figcaption { order: 2; }
+.proof-audio .audio-tools {
+  order: 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* h4 das trilhas de leitura */
+h4.path-tag { margin: 0 0 6px; }
+
+/* Contenção de overflow também na raiz (inclui modo sem JS) */
+html { overflow-x: clip; }
+.table-wrap { max-width: 100%; }

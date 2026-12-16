@@ -45,6 +45,10 @@
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    if (open) {
+      var first = nav.querySelector('a, button');
+      if (first) first.focus();
+    }
   }
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
@@ -63,6 +67,14 @@
     window.addEventListener('resize', function () {
       if (window.innerWidth > 1220 && nav.classList.contains('is-open')) setNav(false);
     });
+    if (header) {
+      header.addEventListener('focusout', function (event) {
+        if (!nav.classList.contains('is-open')) return;
+        var next = event.relatedTarget;
+        if (next && (nav.contains(next) || toggle.contains(next))) return;
+        if (next) setNav(false);
+      });
+    }
   }
 
   /* ---------- Revelação suave das seções ---------- */
@@ -131,8 +143,12 @@
   function track(eventName, params) {
     try {
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: eventName, landing: 'guia_definitivo_ia_2027', page_path: window.location.pathname, params: params });
-      if (typeof window.gtag === 'function') window.gtag('event', eventName, params);
+      var payload = { event: eventName, landing: 'guia_definitivo_ia_2027', page_path: window.location.pathname };
+      if (params) {
+        Object.keys(params).forEach(function (key) { payload[key] = params[key]; });
+      }
+      window.dataLayer.push(payload);
+      if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
       window.dispatchEvent(new CustomEvent('landing:' + eventName, { detail: params }));
     } catch (err) { /* a navegação nunca depende da medição */ }
   }
@@ -160,7 +176,7 @@
           sectionObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0, rootMargin: '-35% 0px -35% 0px' });
     Array.prototype.forEach.call(doc.querySelectorAll('main section[id]'), function (sec) {
       sectionObserver.observe(sec);
     });
@@ -180,14 +196,16 @@
         lightboxImg.src = full;
         lightboxImg.alt = img ? img.alt : '';
         if (lightboxCaption) lightboxCaption.textContent = trigger.getAttribute('data-caption') || '';
+        doc.documentElement.classList.add('lightbox-open');
         lightbox.showModal();
         track('proof_zoom', { image: full });
       });
     });
     lightbox.addEventListener('click', function (event) {
-      if (event.target === lightbox) lightbox.close();
+      if (event.target === lightbox || event.target.classList.contains('lightbox-inner')) lightbox.close();
     });
     lightbox.addEventListener('close', function () {
+      doc.documentElement.classList.remove('lightbox-open');
       lightboxImg.removeAttribute('src');
     });
   }
