@@ -2002,3 +2002,21 @@ html:not(.js) .mobile-bar { display: none; }
   .price-now, .gold-text, .stats-strip dd, h2 em { color: CanvasText !important; -webkit-text-fill-color: CanvasText !important; background: none !important; }
   .proof-card, .proof-audio .audio-art { border: 1px solid CanvasText; }
 }
+
+/* Ajustes de conversão e legibilidade */
+.btn-cta-main { min-width: 240px; }
+.plans-micro {
+  margin: 26px 0 18px;
+  text-align: center;
+  font-size: .85rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.author-links { margin-top: 16px !important; font-size: .9rem; color: var(--muted); }
+.author-links a { color: var(--gold-2); }
+.author-links a:hover { color: #fff; }
+@media (max-width: 720px) {
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .btn-cta-main { min-width: 0; width: 100%; }
+  .btn-cta { width: 100%; min-width: 0; }
+}
