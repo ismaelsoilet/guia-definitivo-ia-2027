@@ -2113,3 +2113,5 @@ html:not(.js) .mobile-bar { display: none; }
   .usecase-callout { padding: 22px 20px; }
   .usecase-callout .btn { width: 100%; }
 }
+
+.nav-cta { white-space: nowrap; }
