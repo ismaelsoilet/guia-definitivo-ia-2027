@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ismaelsoilet.github.io/guia-definitivo-ia-2027/sitemap.xml
