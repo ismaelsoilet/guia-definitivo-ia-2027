@@ -2200,26 +2200,18 @@ html:not(.js) .mobile-bar { display: none; }
   aspect-ratio: 4 / 5;
   border-radius: 22px;
   border: 1px solid rgba(217, 181, 115, .55);
-  background: linear-gradient(155deg, #2b5a86 0%, #133251 48%, #4d3c1e 100%);
+  background: #0a1628;
   box-shadow: 0 28px 60px -30px rgba(0, 0, 0, .9), 0 0 0 6px rgba(217, 181, 115, .05);
   position: relative;
 }
-.author-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 90% at 18% 8%, rgba(69, 214, 223, .2), transparent 55%),
-    linear-gradient(180deg, transparent 55%, rgba(5, 10, 19, .45));
-}
+.author-photo::after { display: none; content: none; }
 .author-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
-  mix-blend-mode: multiply;
-  filter: grayscale(.15) contrast(1.08) brightness(1.28);
+  filter: none;
+  mix-blend-mode: normal;
 }
 
 /* Prova: páginas ampliáveis + transcrição da amostra de áudio */
